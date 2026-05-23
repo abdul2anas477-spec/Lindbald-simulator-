@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Dynamics | Lindblad Master Equation Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Three.js for Bloch Sphere -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- Chart.js for Population Dynamics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="glass-panel sidebar">
+            <div class="header">
+                <h1>Quantum Dynamics</h1>
+                <p>Lindblad Master Equation Simulator</p>
+            </div>
+
+            <div class="control-group">
+                <h3>Initial State (Bloch Vector)</h3>
+                <div class="input-row">
+                    <label>X: <span id="val-vx">0.00</span></label>
+                    <input type="range" id="init-vx" min="-1" max="1" step="0.01" value="0">
+                </div>
+                <div class="input-row">
+                    <label>Y: <span id="val-vy">0.00</span></label>
+                    <input type="range" id="init-vy" min="-1" max="1" step="0.01" value="0">
+                </div>
+                <div class="input-row">
+                    <label>Z: <span id="val-vz">1.00</span></label>
+                    <input type="range" id="init-vz" min="-1" max="1" step="0.01" value="1">
+                </div>
+                <button id="btn-normalize" class="btn-secondary">Normalize State</button>
+            </div>
+
+            <div class="control-group">
+                <h3>Hamiltonian (Coherent)</h3>
+                <div class="input-row">
+                    <label>Rabi X (Ωx): <span id="val-wx">1.00</span></label>
+                    <input type="range" id="param-wx" min="0" max="10" step="0.1" value="1">
+                </div>
+                <div class="input-row">
+                    <label>Rabi Y (Ωy): <span id="val-wy">0.00</span></label>
+                    <input type="range" id="param-wy" min="0" max="10" step="0.1" value="0">
+                </div>
+                <div class="input-row">
+                    <label>Rabi Z / Detuning (Ωz): <span id="val-delta">0.00</span></label>
+                    <input type="range" id="param-delta" min="-10" max="10" step="0.1" value="0">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Dissipation (Incoherent)</h3>
+                <div class="input-row">
+                    <label>Decay to |g> (γ_down): <span id="val-gamma">0.10</span></label>
+                    <input type="range" id="param-gamma" min="0" max="2" step="0.01" value="0.1">
+                </div>
+                <div class="input-row">
+                    <label>Heat to |e> (γ_up): <span id="val-gammaup">0.00</span></label>
+                    <input type="range" id="param-gammaup" min="0" max="2" step="0.01" value="0.0">
+                </div>
+                <div class="input-row">
+                    <label>X-Dephasing (γ_x): <span id="val-gammax">0.00</span></label>
+                    <input type="range" id="param-gammax" min="0" max="2" step="0.01" value="0.0">
+                </div>
+                <div class="input-row">
+                    <label>Y-Dephasing (γ_y): <span id="val-gammay">0.00</span></label>
+                    <input type="range" id="param-gammay" min="0" max="2" step="0.01" value="0.0">
+                </div>
+                <div class="input-row">
+                    <label>Z-Dephasing (γ_z): <span id="val-gammaz">0.05</span></label>
+                    <input type="range" id="param-gammaz" min="0" max="2" step="0.01" value="0.05">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Simulation Settings</h3>
+                <div class="input-row">
+                    <label>Time Step (dt): <span id="val-dt">0.020</span></label>
+                    <input type="range" id="param-dt" min="0.001" max="0.1" step="0.001" value="0.02">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="btn-play" class="btn-primary">Play</button>
+                <button id="btn-reset" class="btn-secondary">Reset</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- 3D Bloch Sphere View -->
+            <section class="glass-panel view-3d">
+                <h2>Bloch Sphere</h2>
+                <div id="canvas-container"></div>
+            </section>
+
+            <!-- 2D Population Dynamics View -->
+            <section class="glass-panel view-2d">
+                <h2>Population Dynamics</h2>
+                <div class="chart-container">
+                    <canvas id="population-chart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
